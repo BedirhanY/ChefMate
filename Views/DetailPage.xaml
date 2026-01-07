@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ChefMate.Views.DetailPage"
+             Title="Tarif Detayı"
+             BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="0,0,0,20">
+            <Image Source="{Binding Meal.strMealThumb}" Aspect="AspectFill" HeightRequest="250"/>
+
+            <VerticalStackLayout Padding="20" Spacing="10">
+                <Label Text="{Binding Meal.strMeal}" FontSize="26" FontAttributes="Bold" TextColor="#264653"/>
+                
+                <HorizontalStackLayout Spacing="15">
+                    <Label Text="{Binding Meal.strArea}" FontAttributes="Italic" TextColor="#2A9D8F"/>
+                    <Label Text="|" TextColor="#ccc"/>
+                    <Label Text="{Binding Meal.strCategory}" FontAttributes="Italic" TextColor="#2A9D8F"/>
+                </HorizontalStackLayout>
+                
+                <BoxView HeightRequest="1" Color="#eee" Margin="0,10"/>
+
+                <Label Text="Hazırlanışı:" FontSize="18" FontAttributes="Bold" TextColor="#E76F51"/>
+                <Label Text="{Binding Meal.strInstructions}" FontSize="16" TextColor="#333" LineHeight="1.5"/>
+
+                <Button Text="❤️ Favorilere Kaydet" 
+                        BackgroundColor="#E76F51" 
+                        TextColor="White"
+                        CornerRadius="20"
+                        Margin="0,20,0,0"
+                        HeightRequest="50"
+                        Command="{Binding SaveFavoriteCommand}"/>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

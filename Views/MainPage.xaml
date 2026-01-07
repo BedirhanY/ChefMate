@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ChefMate.ViewModels"
+             x:Class="ChefMate.Views.MainPage"
+             Title="ChefMate - Lezzet Bul">
+
+    <Grid RowDefinitions="Auto, *">
+        <VerticalStackLayout Grid.Row="0" Padding="15" Spacing="10" BackgroundColor="#f0fdfa">
+            <Label Text="Bugün ne pişirelim?" FontSize="22" FontAttributes="Bold" TextColor="#2A9D8F"/>
+            
+            <SearchBar Placeholder="Malzeme ara: Chicken, Beef, Pie..." 
+                       Text="{Binding SearchText}"
+                       SearchCommand="{Binding PerformSearchCommand}"
+                       BackgroundColor="White"/>
+
+            <Button Text="🎲 Şansıma Ne Çıkarsa?" 
+                    Command="{Binding GetRandomMealCommand}"
+                    BackgroundColor="#2A9D8F"
+                    TextColor="White"
+                    CornerRadius="10"
+                    FontAttributes="Bold"/>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Meals}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="10,5" CornerRadius="10" HasShadow="True" BorderColor="Transparent" BackgroundColor="White">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MainViewModel}}, Path=GoToDetailCommand}"
+                                                  CommandParameter="{Binding .}"/>
+                        </Frame.GestureRecognizers>
+                        
+                        <Grid ColumnDefinitions="100, *" ColumnSpacing="15">
+                            <Image Source="{Binding strMealThumb}" Aspect="AspectFill" HeightRequest="80" WidthRequest="100"/>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="{Binding strMeal}" FontSize="18" FontAttributes="Bold" TextColor="#333"/>
+                                <Label Text="{Binding strArea}" FontSize="14" TextColor="Gray"/>
+                                <Label Text="{Binding strCategory}" FontSize="14" TextColor="#2A9D8F"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
